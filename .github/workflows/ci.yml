@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint & Basic Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check for accidentally committed secrets
+        run: |
+          if git grep -nE '(sk-[a-zA-Z0-9]{20,}|AKIA[0-9A-Z]{16})' -- . ':!*.example' ':!.github/workflows/*'; then
+            echo "::error::Possible secret detected in the repository."
+            exit 1
+          fi
+          echo "No obvious secrets found."
+
+      - name: Verify Markdown files exist
+        run: |
+          test -f README.md && echo "README present."
+          test -f LICENSE && echo "LICENSE present."
