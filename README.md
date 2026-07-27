@@ -54,7 +54,7 @@ Each day lives in its own self-contained folder with production-quality document
 
 | Day | Project | Description | Status |
 |:---:|---------|-------------|:------:|
-| 01 | Multilingual AI Customer Support Agent | Automatically resolves customer queries in multiple languages | ⬜ |
+| 01 | [Multilingual AI Customer Support Agent](./Day-01-Multilingual-AI-Customer-Support-Agent) | Automatically resolves customer queries in multiple languages | 🟨 |
 | 02 | Automated Social Media Content Scheduler | Schedules and posts content across platforms | ⬜ |
 | 03 | Real-time Generative Analytics Dashboard | Monitors live traffic and event submissions | ⬜ |
 | 04 | Document Summarization & Extraction Suite | Extracts key information from long documents | ⬜ |
