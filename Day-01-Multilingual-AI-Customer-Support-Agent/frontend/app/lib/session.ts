@@ -8,6 +8,7 @@ export type ChatRole = "user" | "assistant";
 export interface ChatMessage {
   role: ChatRole;
   content: string;
+  images?: string[];
 }
 
 export interface SessionState {
@@ -18,9 +19,9 @@ export interface SessionState {
 
 const STORAGE_KEY = "mcsa.session.v1";
 
-export const FREE_QUERY_LIMIT = Number(
-  process.env.NEXT_PUBLIC_FREE_QUERY_LIMIT ?? 3
-);
+const parsedLimit = Number(process.env.NEXT_PUBLIC_FREE_QUERY_LIMIT);
+export const FREE_QUERY_LIMIT =
+  Number.isFinite(parsedLimit) && parsedLimit > 0 ? parsedLimit : 3;
 
 const EMPTY: SessionState = {
   guestQueryCount: 0,

@@ -37,22 +37,36 @@ export async function streamChat(
 
   const reader = res.body.getReader();
   const decoder = new TextDecoder();
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    onToken(decoder.decode(value, { stream: true }));
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      const chunk = decoder.decode(value, { stream: true });
+      if (chunk) onToken(chunk);
+    }
+    const tail = decoder.decode();
+    if (tail) onToken(tail);
+  } finally {
+    reader.releaseLock();
   }
 }
 
-export async function uploadImage(file: File): Promise<void> {
+// Upload an image and get back a data URL the model can actually read.
+export async function uploadImage(
+  file: File,
+  signal?: AbortSignal
+): Promise<string> {
   const form = new FormData();
   form.append("file", file);
   const res = await fetch(`${API_URL}/api/upload`, {
     method: "POST",
     body: form,
+    signal,
   });
   if (!res.ok) {
     const detail = await res.json().catch(() => ({}));
     throw new Error(detail.detail ?? "Upload failed.");
   }
+  const payload = await res.json();
+  return payload.data_url as string;
 }

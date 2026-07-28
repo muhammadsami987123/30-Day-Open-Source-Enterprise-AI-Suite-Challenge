@@ -55,3 +55,8 @@ desktop.ini
 .cache/
 coverage/
 dist-ssr/
+
+# ---- Local databases ----
+*.db
+*.sqlite
+*.sqlite3
