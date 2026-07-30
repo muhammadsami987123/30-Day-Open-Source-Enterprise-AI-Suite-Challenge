@@ -24,14 +24,18 @@ export default function ChatDemo({
           <div>
             <p className="eyebrow">Live demo</p>
             <h2 className="mt-3 font-display text-4xl leading-tight text-ink sm:text-5xl">
-              Ask it anything
+              Try it as a shopper
             </h2>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-2">
+              Three questions free, no account. Write in any language, or attach
+              a screenshot.
+            </p>
           </div>
           <Link
-            href="/chat"
+            href="/dashboard"
             className="group inline-flex items-center gap-1.5 rounded text-sm font-semibold text-clay transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay"
           >
-            Full-screen chat
+            Open the workspace
             <ArrowRightIcon className="h-4 w-4 transition group-hover:translate-x-0.5" />
           </Link>
         </div>

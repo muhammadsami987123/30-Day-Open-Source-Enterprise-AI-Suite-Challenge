@@ -9,34 +9,34 @@ import {
 
 const FEATURES = [
   {
-    Icon: GlobeIcon,
-    title: "Multilingual auto-detect",
-    body: "Detects the customer's language from their first message and answers in it — Urdu, English, Spanish, Arabic and more.",
+    Icon: SearchIcon,
+    title: "Product discovery",
+    body: "Shoppers describe what they want in their own words. The assistant narrows the catalogue to a shortlist and explains why each option fits.",
   },
   {
     Icon: CartIcon,
-    title: "E-commerce guardrails",
-    body: "Strictly scoped to orders, shipping, returns and product support. Off-topic questions are declined politely.",
+    title: "Recommendations that convert",
+    body: "Size guidance, honest comparisons and genuinely complementary bundles — the kind of advice that lifts basket value without feeling pushy.",
   },
   {
-    Icon: SearchIcon,
-    title: "Live web search",
-    body: "Calls a search tool through OpenAI function calling when internal context isn't enough to answer.",
+    Icon: GlobeIcon,
+    title: "Multilingual by default",
+    body: "Detects the language of each message and answers in it. Your Karachi and Madrid customers both get a native-sounding reply.",
   },
   {
     Icon: ImageIcon,
-    title: "Image understanding",
-    body: "Customers attach an order or product screenshot — PNG or JPG under 2 MB — and the agent reads it.",
+    title: "Reads screenshots",
+    body: "Customers send pictures, not paragraphs. Attach a checkout error or a damaged item and the assistant works from what it sees.",
   },
   {
     Icon: LockIcon,
-    title: "Freemium gate",
-    body: "Three free questions per guest, then a sign-in prompt backed by JWT auth and bcrypt password hashing.",
+    title: "Scope guardrails",
+    body: "Locked to commerce. The system prompt lives server-side and the API rejects client-supplied roles, so the scope can't be argued away.",
   },
   {
     Icon: SaveIcon,
-    title: "Local session",
-    body: "Conversation history and the guest counter live in the browser as JSON — no database required.",
+    title: "Prompt library",
+    body: "Start from tested prompts for discovery, support and merchandising. Copy the portable version into any other AI tool you use.",
   },
 ];
 
@@ -50,9 +50,13 @@ export default function Features() {
         <div className="max-w-2xl">
           <p className="eyebrow">Capabilities</p>
           <h2 className="mt-4 font-display text-4xl leading-tight text-ink sm:text-5xl">
-            Everything a support desk needs,
+            Everything a storefront assistant needs,
             <span className="italic text-clay"> nothing it doesn&apos;t</span>
           </h2>
+          <p className="mt-5 text-lg leading-relaxed text-ink-2">
+            A narrow assistant that does six things well beats a general
+            chatbot that will answer anything at all.
+          </p>
         </div>
 
         <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3">

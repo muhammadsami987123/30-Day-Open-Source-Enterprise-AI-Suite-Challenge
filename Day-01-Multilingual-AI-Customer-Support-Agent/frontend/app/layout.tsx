@@ -24,16 +24,16 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "SupportAgent — Multilingual AI Customer Support",
-    template: "%s · SupportAgent",
+    default: "ShopSense — Build an AI shopping assistant for your store",
+    template: "%s · ShopSense",
   },
   description:
-    "A specialized AI customer-support agent for e-commerce platforms. Answers order, shipping, returns and product queries in any language, powered by OpenAI gpt-4o.",
+    "Design, test and embed a multilingual AI shopping assistant that handles product discovery, recommendations and customer support on your e-commerce site.",
   keywords: [
-    "AI customer support",
-    "multilingual chatbot",
-    "e-commerce support agent",
-    "gpt-4o",
+    "AI shopping assistant",
+    "e-commerce chatbot",
+    "product recommendation AI",
+    "multilingual customer support",
     "Next.js",
     "FastAPI",
   ],
