@@ -54,7 +54,7 @@ Each day lives in its own self-contained folder with production-quality document
 
 | Day | Project | Description | Status |
 |:---:|---------|-------------|:------:|
-| 01 | [Multilingual AI Customer Support Agent](./Day-01-Multilingual-AI-Customer-Support-Agent) | Automatically resolves customer queries in multiple languages | 🟨 |
+| 01 | [Multilingual AI Shopping Assistant](./Day-01-Multilingual-AI-Customer-Support-Agent) | Embeddable AI shopping assistant with a full SaaS platform around it | ✅ |
 | 02 | Automated Social Media Content Scheduler | Schedules and posts content across platforms | ⬜ |
 | 03 | Real-time Generative Analytics Dashboard | Monitors live traffic and event submissions | ⬜ |
 | 04 | Document Summarization & Extraction Suite | Extracts key information from long documents | ⬜ |
@@ -86,6 +86,18 @@ Each day lives in its own self-contained folder with production-quality document
 | 30 | Marsa Empower Demo Preparation | Real-time outreach materials and live demo | ⬜ |
 
 > ⬜ = Planned  🟨 = In Progress  ✅ = Completed
+>
+> **Progress: 1 / 30 shipped.**
+
+## 🆕 Latest Ship — Day 1
+
+**[ShopSense](./Day-01-Multilingual-AI-Customer-Support-Agent)** — a multilingual
+AI shopping assistant merchants embed in their storefront, wrapped in a complete
+SaaS platform: marketing site, email/password auth, a login-gated chat workspace
+with a reusable prompt library, pricing and checkout, integration docs, and a
+full legal set.
+
+`Next.js 16` · `React 19` · `Tailwind v4` · `FastAPI` · `gpt-4o` · `JWT + bcrypt`
 
 ## 🛠️ Tech Stack (across the challenge)
 

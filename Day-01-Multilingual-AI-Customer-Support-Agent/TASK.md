@@ -66,16 +66,42 @@ A specialized, lightweight AI customer support agent designed strictly for e-com
 - [x] Add image upload validation utility (`.png`, `.jpg`, `.jpeg` only, max 2 MB).
 
 ### Phase 3: Next.js Frontend, Local Session & Auth
-- [ ] Build Light Theme layout with Navbar, Hero Section, 3D Canvas/Animations, and Footer.
-- [ ] Implement local JSON session handling for conversation history and guest counter.
-- [ ] Integrate **Better Auth** for user session management.
-- [ ] Build file picker with client-side `.png`/`.jpg` and 2 MB validation before API dispatch.
+- [x] Build light-theme layout with Navbar, Hero, Demo Chat and Footer.
+- [x] Implement local session handling for conversation history and guest counter.
+- [x] Integrate user session management (JWT issued by the FastAPI backend).
+- [x] Build file picker with client-side `.png`/`.jpg` and 2 MB validation before API dispatch.
 
-### Phase 4: Verification & Final Checklist
-- [ ] Verify FastAPI seamlessly connects Next.js to Python.
-- [ ] Test 3-query limit and Better Auth login redirection.
-- [ ] Confirm chat state is accurately saved and retrieved in local JSON session format.
-- [ ] Test E-Commerce prompt guardrails with off-topic queries.
+> **Deviation from the original plan:** Better Auth and React Three Fiber were
+> dropped. Auth is issued by our own FastAPI backend, which avoids running two
+> session systems side by side; the 3D hero canvas was replaced with a lighter
+> editorial layout that performs better and needs no WebGL.
+
+### Phase 4: Bug Fixes & Hardening
+- [x] Fix signup returning `400` — `passlib` is incompatible with bcrypt 5.x.
+- [x] Fix password reset updating the wrong account on a SQL join `id` collision.
+- [x] Remove the hardcoded fallback JWT secret; warn at startup when unset.
+- [x] Reject a client-supplied `system` role with `422` so guardrails can't be overwritten.
+- [x] Cap chat history at 40 messages and 8,000 characters per message.
+
+### Phase 5: SaaS Platform Build-out
+- [x] Reposition as **ShopSense**, an AI shopping assistant platform.
+- [x] Gate `/dashboard` behind login, with an open-redirect-safe return path.
+- [x] Rebuild login, signup and password reset as premium pages.
+- [x] Expand the homepage: how-it-works, testimonials, API integration.
+- [x] Build the workspace: prompt library, training and capability panels.
+- [x] Build pricing and checkout pages.
+- [x] Build integrations, security, about, founder, contact and 404 pages.
+- [x] Build the legal set: terms, privacy, cookies, refunds.
+- [x] Update all four READMEs and the changelog to match what shipped.
+
+### Phase 6: Verification
+- [x] `npx tsc --noEmit` — clean.
+- [ ] `npx eslint .`
+- [ ] `npx next build`
+- [ ] Verify FastAPI connects to Next.js end to end.
+- [ ] Test the 3-query limit and login redirection.
+- [ ] Confirm chat state persists and reloads from local session storage.
+- [ ] Test commerce guardrails with off-topic queries.
 - [ ] Verify image analysis with `.png` and `.jpg` uploads.
 
 ---
@@ -84,4 +110,6 @@ A specialized, lightweight AI customer support agent designed strictly for e-com
 
 - [x] Done  ·  [ ] Pending
 
-> Backend scaffold is code-complete and ready to run once `pip install` + `OPENAI_API_KEY` are provided. Frontend is bootstrapped separately per `frontend/README.md`.
+> Code is complete across backend and frontend. The remaining Phase 6 boxes are
+> manual runs that need `OPENAI_API_KEY` and both servers up — see the Quick Start
+> in [`README.md`](./README.md).

@@ -1,133 +1,105 @@
-# 🎨 Frontend — Next.js 15 + Tailwind CSS
+# 🎨 Frontend — Next.js 16 + Tailwind CSS v4
 
-The demo UI for the Multilingual AI Customer Support Agent: a light-themed
-landing page with 3D hero animations, a demo chatbot, a 3-free-query gate
-(Better Auth), and client-side local JSON session storage.
+The ShopSense web platform: marketing site, authentication, a gated chat
+workspace, pricing and checkout, integration docs, and the legal set.
 
-> This folder is bootstrapped separately with `create-next-app` (below) so you
-> get the latest Next.js 15 toolchain. The `.env.example` and this README define
-> the contract with the backend.
+> ⚠️ **This is Next.js 16.** APIs and conventions differ from earlier versions.
+> See [`AGENTS.md`](./AGENTS.md) — read the relevant guide in
+> `node_modules/next/dist/docs/` before writing code.
 
 ## 📦 Requirements
 
-- Node.js 18.18+ (or 20+)
+- Node.js 20+
 - The backend running at `http://localhost:8000`
 
-## 🚀 Bootstrap (first time only)
-
-Run inside this `frontend/` folder:
+## 🚀 Setup
 
 ```bash
-npx create-next-app@latest . \
-  --typescript --tailwind --app --eslint --src-dir --use-npm --import-alias "@/*"
-```
-
-If the folder isn't empty, create in a temp dir and copy the files in, keeping
-this `README.md` and `.env.example`.
-
-Then add the project dependencies:
-
-```bash
-# Better Auth for the freemium login gate
-npm install better-auth
-
-# 3D landing animations (React Three Fiber)
-npm install three @react-three/fiber @react-three/drei
-```
-
-## ⚙️ Environment
-
-```bash
+npm install
 cp .env.example .env.local
-```
-
-| Variable | Description | Default |
-| :--- | :--- | :--- |
-| `NEXT_PUBLIC_API_URL` | Backend base URL | `http://localhost:8000` |
-| `BETTER_AUTH_SECRET` | Session secret for Better Auth | _(generate one)_ |
-| `BETTER_AUTH_URL` | Auth base URL | `http://localhost:3000` |
-| `NEXT_PUBLIC_FREE_QUERY_LIMIT` | Guest query limit | `3` |
-
-Generate a secret:
-
-```bash
-openssl rand -base64 32
-```
-
-## ▶️ Run
-
-```bash
 npm run dev
 ```
 
 Open **http://localhost:3000**.
 
-## 🧩 What to Build (Phase 3 checklist)
+## ⚙️ Environment
 
-Layout (light theme only — no dark mode):
+| Variable | Description | Default |
+| :--- | :--- | :--- |
+| `NEXT_PUBLIC_API_URL` | Backend base URL | `http://localhost:8000` |
+| `NEXT_PUBLIC_FREE_QUERY_LIMIT` | Guest question limit before the login wall | `3` |
 
-- **Navbar** — brand + login/account button.
-- **Hero** — headline "Test Your E-Commerce Platform" + 3D animated canvas
-  (`@react-three/fiber`).
-- **Demo Chatbot** — streaming chat connected to `POST /api/chat`, with an image
-  picker (`.png`/`.jpg`/`.jpeg`, validated client-side to < 2 MB before upload).
-- **Footer** — links + author credit.
+There is no auth secret here — sessions are issued and signed by the backend.
 
-### Freemium gate (Better Auth)
+## 📜 Scripts
 
-- Track guest query count in local JSON / `sessionStorage`.
-- Allow **3** free queries; on query **#4**, open a mandatory login modal.
-- After login, remove the cap for the session.
-
-### Local session storage
-
-Persist conversation history and the guest counter client-side. Example shape:
-
-```json
-{
-  "guestQueryCount": 2,
-  "messages": [
-    { "role": "user", "content": "Where is my order?" },
-    { "role": "assistant", "content": "Could you share your order number?" }
-  ]
-}
+```bash
+npm run dev     # Dev server
+npm run build   # Production build
+npm start       # Serve the production build
+npm run lint    # ESLint
+npx tsc --noEmit  # Type check
 ```
 
-### Calling the backend (streaming)
+## 🗂️ Structure
 
-```ts
-const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/chat`, {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({ messages }),
-});
-
-const reader = res.body!.getReader();
-const decoder = new TextDecoder();
-let reply = "";
-while (true) {
-  const { done, value } = await reader.read();
-  if (done) break;
-  reply += decoder.decode(value, { stream: true });
-  // update UI with `reply`
-}
+```text
+app/
+├── page.tsx            # Landing page
+├── layout.tsx          # Root layout, fonts, metadata
+├── not-found.tsx       # 404
+├── globals.css         # Tailwind v4 theme tokens + utilities
+├── dashboard/          # 🔒 Gated workspace
+├── auth/               # login, signup, password-reset
+├── about/ founder/ contact/
+├── pricing/ payment/ integrations/ security/
+├── terms/ privacy/ cookies/ refunds/
+├── components/         # Hero, ChatPanel, PromptLibrary, AuthGuard, …
+└── lib/                # api, auth, session, returnTo, prompts, plans, snippets
 ```
 
-### Client-side image validation (before upload)
+## 🎨 Design System
 
-```ts
-const ALLOWED = ["image/png", "image/jpeg"];
-const MAX = 2 * 1024 * 1024; // 2 MB
+Light theme only — no dark mode. Tailwind v4 with `@theme inline` tokens defined
+in `globals.css`; there is **no `tailwind.config.js`**.
 
-function validateImage(file: File): string | null {
-  if (!ALLOWED.includes(file.type)) return "Only PNG or JPG/JPEG allowed.";
-  if (file.size > MAX) return "Image must be under 2 MB.";
-  return null;
-}
-```
+| Token | Use |
+| :--- | :--- |
+| `paper` `paper-2` `paper-3` | Page backgrounds, warm off-white |
+| `card` | Raised surfaces |
+| `ink` `ink-2` `ink-3` | Text, in descending emphasis |
+| `clay` `clay-bright` `clay-tint` | Primary accent (terracotta) |
+| `pine` `pine-tint` | Success and confirmation |
+| `rule` `rule-strong` | Borders and dividers |
 
-## 🎨 Design Notes
+Type: **Instrument Serif** for display, **Manrope** for body, **JetBrains Mono**
+for code and eyebrows. Utility classes `.eyebrow`, `.font-display`,
+`.grid-lines`, `.halo`, `.animate-rise` live in `globals.css`.
 
-- **Light theme only.** No dark-mode toggle.
-- Keep it clean and professional; follow a consistent spacing scale.
-- 3D animation should be subtle and performant (lazy-load the canvas).
+## 🔐 Auth & Gating
+
+`app/components/AuthGuard.tsx` wraps gated routes. When a signed-out visitor
+opens one, it stores the intended path and redirects to login.
+
+The return path lives in **`sessionStorage`, not a query string** — see
+`app/lib/returnTo.ts`. That is deliberate: a `?next=` parameter lets a third
+party link to `/auth/login?next=https://evil.example` and turn the login page
+into an open redirect. Paths are additionally validated to start with `/` and
+not `//`.
+
+Browser storage in use:
+
+| Key | Contents |
+| :--- | :--- |
+| `mcsa.auth.v1` | Session token and user |
+| `mcsa.session.v1` | Conversation transcript and guest counter |
+| `mcsa.returnTo` | Post-login destination (cleared on use) |
+
+## ♿ Accessibility
+
+- 4.5:1 minimum text contrast
+- 44px minimum touch targets (`min-h-11`)
+- Visible focus rings on every interactive element
+- `aria-live` on streaming replies, `role="alert"` on form errors
+- Proper `tablist` semantics on the code-sample tabs
+- `prefers-reduced-motion` respected by all animations
